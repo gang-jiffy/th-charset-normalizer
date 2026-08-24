@@ -8,12 +8,16 @@ from re import compile as re_compile
 # Contain for each eligible encoding a list of/item bytes SIG/BOM
 ENCODING_MARKS: dict[str, bytes | list[bytes]] = {
     "utf_8": BOM_UTF8,
+    # Longest first: identify_sig_or_bom() returns the first startswith()
+    # match, so b"+/v8-" has to precede its own prefix b"+/v8". Ordered the
+    # other way the prefix wins, only four of the five bytes are consumed as
+    # the BOM, and the orphaned b"-" survives into the decoded output.
     "utf_7": [
+        b"\x2b\x2f\x76\x38\x2d",
         b"\x2b\x2f\x76\x38",
         b"\x2b\x2f\x76\x39",
         b"\x2b\x2f\x76\x2b",
         b"\x2b\x2f\x76\x2f",
-        b"\x2b\x2f\x76\x38\x2d",
     ],
     "gb18030": b"\x84\x31\x95\x33",
     "utf_32": [BOM_UTF32_BE, BOM_UTF32_LE],
