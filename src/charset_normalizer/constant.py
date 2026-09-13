@@ -2048,3 +2048,5 @@ _FREQUENCIES_RANK: dict[str, dict[str, int]] = {
 _FREQUENCIES_SET: dict[str, frozenset[str]] = {
     lang: frozenset(chars) for lang, chars in FREQUENCIES.items()
 }
+
+# mirror-corpus control: no change in behaviour
